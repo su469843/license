@@ -80,9 +80,9 @@ if (args.includes('--help') || args.includes('-h') || args[0] === 'help') {
   ADMIN_PASSWORD                首次初始化管理员密码
 
 示例：
-  npx pro-license-center --data-dir ./license-data
-  npx pro-license-center set-password
-  npx pro-license-center seed-demo
+  npx @su469843/pro-license-center --data-dir ./license-data
+  npx @su469843/pro-license-center set-password
+  npx @su469843/pro-license-center seed-demo
 `);
   process.exit(0);
 }

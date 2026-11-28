@@ -20,15 +20,19 @@
 
 ## 安装与启动
 
-### A. 从 npm 使用（自托管服务 + SDK）
+### A. 从 GitHub Packages 使用（自托管服务 + SDK）
 
-包名：`pro-license-center`（服务端控制台 + JS SDK + 服务端门禁）。
+包名：`@su469843/pro-license-center`（服务端控制台 + JS SDK + 服务端门禁）。
+
+GitHub Packages 即使包是公开的，也需要先认证：
 
 ```bash
-npx pro-license-center --data-dir ./license-data
+npm login --scope=@su469843 --auth-type=legacy --registry=https://npm.pkg.github.com
+
+npx @su469843/pro-license-center --data-dir ./license-data
 
 # 或安装到全局
-npm install -g pro-license-center
+npm install -g @su469843/pro-license-center
 pro-license-center --data-dir ./license-data
 ```
 
@@ -44,11 +48,11 @@ pro-license-center --data-dir ./license-data
 客户端接入：
 
 ```js
-import { ProLicense } from 'pro-license-center';
-import { createLicenseGate } from 'pro-license-center/server-gate';
+import { ProLicense } from '@su469843/pro-license-center';
+import { createLicenseGate } from '@su469843/pro-license-center/server-gate';
 ```
 
-> 当前包版本 1.0.0，已准备好本地 tarball 构建与 GitHub Actions 自动发布。
+> 当前包版本 1.0.0，已准备好本地 tarball 构建与 GitHub Actions 自动发布到 GitHub Packages。
 > 发布步骤见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ### B. 从源码运行（本目录，含演示数据）
@@ -193,7 +197,7 @@ app.use('/api/pro', createLicenseGate({
 
 ```
 pro-license/
-├─ bin/               npm CLI（npx pro-license-center）
+├─ bin/               npm CLI（npx @su469843/pro-license-center）
 ├─ server/            零依赖 Node 服务：认证、API、签名、存储、审计
 ├─ public/            管理控制台（原生 JS，无构建步骤）
 ├─ sdk/
@@ -204,7 +208,7 @@ pro-license/
 ├─ docs/              安全模型、集成、API、授权理念、发布流程
 ├─ scripts/           演示数据与本地打包脚本
 ├─ test/              node:test 端到端测试
-├─ .github/           CI 与 npm 自动发布工作流
+├─ .github/           CI 与 GitHub Packages 自动发布工作流
 └─ data/              运行后生成：数据库、签名密钥、备份（已 gitignore）
 ```
 
@@ -219,7 +223,7 @@ pro-license/
 | `npm run reset:data -- --yes` | 清空授权数据库（保留密钥/管理员） |
 | `npm test` | 管理端 + 客户端 + SDK 端到端测试 |
 | `npm run test:go` | Go 验证器测试 |
-| `npm run build` | 本地打包到 `dist/pro-license-center-<version>.tgz` |
+| `npm run build` | 本地打包到 `dist/su469843-pro-license-center-<version>.tgz` |
 | `npm run package:check` | 预览 npm 包内容（不生成文件） |
 
 ---

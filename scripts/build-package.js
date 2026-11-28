@@ -18,11 +18,11 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1);
 }
 
-const tarball = path.join(dist, `${pkg.name}-${pkg.version}.tgz`);
+const tarballName = `${pkg.name.replace(/^@/, '').replace(/\//g, '-')}-${pkg.version}.tgz`;
+const tarball = path.join(dist, tarballName);
 console.log('\n打包完成：');
 console.log(`  ${tarball}`);
 console.log('\n本地安装测试：');
 console.log(`  npm install -g "${tarball}"`);
-console.log('\n发布：');
-console.log('  npm publish --access public');
-console.log('或推送到 GitHub 并打 v* tag，由 .github/workflows/publish.yml 自动发布。');
+console.log('\n发布到 GitHub Packages：');
+console.log('  推送与 package.json 版本一致的 v* tag，由 .github/workflows/publish.yml 自动发布。');

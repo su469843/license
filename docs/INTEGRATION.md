@@ -3,8 +3,8 @@
 > 已安装 npm 包时，引用路径为：
 >
 > ```js
-> import { ProLicense } from 'pro-license-center';
-> import { createLicenseGate } from 'pro-license-center/server-gate';
+> import { ProLicense } from '@su469843/pro-license-center';
+> import { createLicenseGate } from '@su469843/pro-license-center/server-gate';
 > ```
 >
 > 本文示例使用源码相对路径，二者 API 完全一致。

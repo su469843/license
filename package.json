@@ -1,5 +1,5 @@
 {
-  "name": "pro-license-center",
+  "name": "@su469843/pro-license-center",
   "version": "1.0.0",
   "private": false,
   "type": "module",
@@ -15,6 +15,14 @@
     "权限管理"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/su469843/license.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },

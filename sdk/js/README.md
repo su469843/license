@@ -3,7 +3,7 @@
 > 通过 npm 安装后：
 >
 > ```js
-> import { ProLicense } from 'pro-license-center';
+> import { ProLicense } from '@su469843/pro-license-center';
 > ```
 >
 > 本目录源码文件也可以直接复制使用。
