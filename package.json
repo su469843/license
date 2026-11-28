@@ -1,0 +1,66 @@
+{
+  "name": "pro-license-center",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "尊重开发者 · 专业版授权与权限管理系统：自托管控制台 + JS SDK + 服务端门禁，零依赖。",
+  "keywords": [
+    "license",
+    "licensing",
+    "pro",
+    "edition",
+    "entitlement",
+    "授权",
+    "专业版",
+    "权限管理"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "pro-license-center": "bin/pro-license.js"
+  },
+  "main": "./sdk/js/pro-license.js",
+  "types": "./sdk/js/pro-license.d.ts",
+  "exports": {
+    ".": {
+      "types": "./sdk/js/pro-license.d.ts",
+      "import": "./sdk/js/pro-license.js",
+      "default": "./sdk/js/pro-license.js"
+    },
+    "./sdk": {
+      "types": "./sdk/js/pro-license.d.ts",
+      "import": "./sdk/js/pro-license.js",
+      "default": "./sdk/js/pro-license.js"
+    },
+    "./server-gate": {
+      "types": "./sdk/server/node-license-gate.d.ts",
+      "import": "./sdk/server/node-license-gate.js",
+      "default": "./sdk/server/node-license-gate.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "bin/",
+    "server/",
+    "public/",
+    "sdk/",
+    "docs/",
+    "scripts/seed-demo.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "set-password": "node server/cli.js set-password",
+    "seed:demo": "node scripts/seed-demo.js",
+    "reset:data": "node server/cli.js reset-data",
+    "test": "node --test test/api.test.js test/crypto.test.js test/sdk.test.js",
+    "test:go": "cd sdk/go && go test ./...",
+    "build": "node scripts/build-package.js",
+    "package:check": "npm pack --dry-run",
+    "prepublishOnly": "npm test"
+  }
+}
